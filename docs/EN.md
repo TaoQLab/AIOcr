@@ -1,34 +1,96 @@
-# AIOcr · AI截图OCR
+<p align="center">
+  <img src="images/banner.png" alt="AIOcr · Desktop OCR for Windows" width="100%">
+</p>
 
-[简体中文](../README.md) · [Build](BUILD.md) · [PDF guide in Chinese](AIOcr/AI截图OCR-图文使用指南.pdf)
+<p align="center">
+  <a href="../CHANGELOG.md"><img src="images/version.png" height="23" alt="1.0.0 release candidate"></a>
+  <img src="images/windows.png" height="23" alt="Windows 10 and 11 x64">
+  <a href="../LICENSE"><img src="images/license.png" height="23" alt="MIT License"></a>
+</p>
 
-**AIOcr** is an OCR tool for Windows. Turn text in a chat image, a scanned page or a slide from a paused video into text you can copy and edit. You can capture part of the screen, use an image on the clipboard or open a local image file.
+<p align="center">
+  <a href="#editions"><b>Editions</b></a> · <a href="AIOcr/AI截图OCR-图文使用指南.pdf">PDF guide (Chinese)</a> · <a href="../quicker/README.md">Quicker action</a> · <a href="BUILD.md">Build</a> · <a href="../README.md">简体中文</a>
+</p>
 
-Say someone posts a picture of the library’s opening hours. You only need Saturday. In the standalone app, press **Ctrl + Alt + O** and draw a box around that row. Releasing the mouse sends the image to your configured vision service. By default, the recognized text goes straight to the clipboard. Check the hours, then paste “Saturday 09:30–17:00” into your calendar.
+**AIOcr** is a Windows desktop OCR tool available as a standalone app or a Quicker 1.x action. It uses a vision model you configure to extract text, tables and equations from screenshots, clipboard images and local files. Edit results in the preview, export them in several formats, compare the translation with the original or ask follow-up questions in the app.
 
-For a whole table, check the rows and columns against the original and copy the result as Markdown. For an equation, double-click to fix a subscript, then copy it as LaTeX or a Word equation. If you need several parts of the same screen, select each region in continuous capture mode and submit them together.
+## Features and everyday use
 
-> Still have [API credits](https://developers.openai.com/api/docs/guides/chatgpt-api-credits) left from ChatGPT Pro this month? Try AIOcr on a table you’d usually retype by hand.
+| Feature | Everyday use |
+| --- | --- |
+| Single capture | In the standalone app, press `Ctrl+Alt+O` to select part of a scan, webpage or slide. **Releasing the mouse sends the image to the selected service. By default, the app copies the recognized text to the clipboard as plain text.** |
+| Continuous capture | Select several regions on the same screen and press `Enter` to submit them together. This is useful for separate paragraphs, tables and equations. |
+| Image sources | Read an image from the clipboard or open a local file without taking another screenshot. |
+| Recognition instructions | Use a one-time prompt to retain equation numbers, for example. Save recurring formatting rules as persistent instructions. |
+| Review and editing | Edit text and check table rows and columns in the preview. Double-click an equation to edit its source and correct subscripts or exponents. |
+| Copy and export | Copy plain text, Markdown, LaTeX or native Word equations, or copy equations in batches for MathType. |
+| Translation and follow-up questions | Switch between the original, translation and bilingual views. Use **问AI** (Ask AI) to ask about a selection or the full text, optionally including the original image. |
 
-## From a screenshot to an editable Word equation
+> Eligible ChatGPT Pro subscribers can claim monthly [OpenAI API credits](https://developers.openai.com/api/docs/guides/chatgpt-api-credits). Use a project API key from the linked organization for text, table and equation recognition in screenshots.
 
-A missing minus sign turns decay into growth. In the example below, check `-t/5` in the source, return to the preview and choose the built-in Word equation format from the Copy menu.
+## Example: Converting a screenshot to an editable Word equation
 
-<img src="images/demo.gif" alt="Checking the exponent and choosing Word equation format" width="740">
+The author is a PhD student who built this feature to make equations easier to edit in research notes. The demo uses an exponential decay equation.
 
-The recording uses the app’s own interface with a simulated model response. It shows format selection and generation of Word equation data. Actual editing in Word requires desktop Office. The MathType option also needs a working MathType installation.
+After recognition, select **编辑源码** (Edit source) and check the minus sign in `-t/5`. Return to the preview, open the copy menu and select **复制 Word 格式（内置公式）** (Copy as a native Word equation). Paste the result into a Word document.
 
-## Choose one package
+<p align="center">
+  <img src="images/demo.gif" width="740" alt="Checking the negative exponent and selecting the native Word equation format">
+</p>
 
-Version 1.0.0 is a candidate. No release has been published. Use [the build instructions](BUILD.md) to produce the packages. Both require 64-bit Windows 10 or 11, .NET Framework 4.8 and the Edge WebView2 Runtime.
+<sub>The recording shows the app interface with output from a local mock service. It ends when AIOcr generates Word equation data. Pasting and editing in Word are outside the demo.</sub>
 
-- `AIOcr-Setup-x64.zip` includes the standalone installer and offline guides. Extract the archive, then run the installer.
-- `AIOcr-Quicker-x64.zip` includes its own runtime. Extract to a permanent location, run `CopyAction.exe`, approve replacing your clipboard and paste into an empty Quicker 1.x slot. Configure shortcuts in Quicker. Reimport the action after moving the folder.
+<details>
+<summary>View a sample result with equations and a table</summary>
 
-## First use
+<img src="images/ocr.png" alt="Recognized equations and a table in AIOcr" width="800">
 
-Enter your own endpoint, model ID and API key. Choose a vision model. Press Ctrl + Alt + O in the standalone app, or click the Quicker action. Releasing the selection sends the image to the configured service. Plain text is copied to the clipboard by default. Requests may incur charges. Test with public examples before using research material.
+</details>
 
-The executables are unsigned. Verify their origin and SHA-256 checksums before running them. The two editions store data separately. Removing the app can leave local history and settings behind.
+## Editions
 
-[Privacy](../SECURITY.md) · [License](../LICENSE) · [Third-party components](../THIRD_PARTY_NOTICES.md) · [Report an issue](https://github.com/TaoQLab/AIOcr/issues/new)
+Both editions require 64-bit Windows 10 or 11, .NET Framework 4.8 and the Microsoft Edge WebView2 Runtime.
+
+| Edition | Package | Installation |
+| --- | --- | --- |
+| Standalone | `AIOcr-Setup-x64.zip` | Extract the archive and run `AI截图OCR-独立版安装程序.exe`. |
+| Quicker 1.x | `AIOcr-Quicker-x64.zip` | Extract the entire archive to a permanent folder, run `CopyAction.exe`, confirm and paste the action into an empty slot. |
+
+The standalone app runs without Quicker. The [Quicker action](../quicker/README.md) includes its own runtime and uses shortcuts configured in Quicker. Importing the action replaces the clipboard contents. Reimport it after moving the folder. The editions store data separately and may retain local data after removal.
+
+**Version 1.0.0 is a release candidate. No release has been published.** GitHub’s **Code → Download ZIP** contains source code. See the [build instructions](BUILD.md) to generate the packages. The executables are unsigned. [Verify the source and SHA-256 checksums](../SECURITY.md) before running them.
+
+## Quick start
+
+1. Under **设置 → AI 模型管理** (Settings → AI models), enter the endpoint, model ID and API key. Select a vision model, enable **支持图片识别（Vision）** and save the settings.
+2. Press `Ctrl+Alt+O` or click the Quicker action and select a region. Check the text, table layout, subscripts and exponents against the original image.
+3. Press `Ctrl+Shift+C` to copy Markdown, or choose LaTeX, native Word equations or another format from the copy menu.
+
+| Image source or task | Instructions |
+| --- | --- |
+| Clipboard or local file | Right-click the tray icon or Quicker action and choose the clipboard or local image command. |
+| Several regions on one screen | Choose continuous capture, select the regions and press `Enter` to submit. Press `Backspace` to undo the last selection or right-click to cancel. |
+| One-time or persistent instructions | Choose capture with a prompt for one task. For recurring rules, open **设置 → 识别与提示词** (Settings → Recognition and prompts). |
+
+## FAQ
+
+**Using AIOcr without Office**  
+Recognition, editing and copying as plain text, Markdown or LaTeX work without Office. Native Word equations require the equation conversion component in desktop Office. MathType batch conversion also requires Word and MathType 7.
+
+**Correcting recognition errors**  
+Double-click an equation or edit its source. For errors throughout the document, save any edits, check image support and switch models if necessary. Select **重识** (Recognize again) to replace the current result and translation.
+
+**Image and text processing**  
+The recognition service receives the selected image. The translation service receives the document text. Charges may apply. Before processing sensitive material, check confidentiality requirements and the service endpoint, including whether a local endpoint forwards data to the cloud.
+
+## Documentation and feedback
+
+[PDF guide (13 pages, Chinese)](AIOcr/AI截图OCR-图文使用指南.pdf) · [Offline HTML](AIOcr/AI截图OCR-图文使用指南.html) · [Installation and removal](AIOcr/INSTALL.md) · [Privacy and local storage](../SECURITY.md) · [Changelog](../CHANGELOG.md)
+
+When [reporting an issue](https://github.com/TaoQLab/AIOcr/issues/new), include the Windows version, edition and steps to reproduce. Remove API keys, raw logs, private conversations and unpublished material.
+
+[Build and tests](BUILD.md) · [Contributing](../CONTRIBUTING.md) · [MIT license](../LICENSE) · [Third-party components](../THIRD_PARTY_NOTICES.md)
+
+The documentation navigation and demos draw on [Umi-OCR](https://github.com/hiroi-sora/Umi-OCR) and [Pot](https://github.com/pot-app/pot-desktop). Thanks to both projects.
+
+Maintained by [TaoQ](https://github.com/TaoQLab).

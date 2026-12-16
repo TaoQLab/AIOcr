@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner.png" alt="AI截图OCR · AIOcr　截图识别文字、表格和公式" width="100%">
+  <img src="docs/images/banner.png" alt="AI截图OCR · AIOcr　Windows 桌面 OCR 识别工具" width="100%">
 </p>
 
 <p align="center">
@@ -12,77 +12,85 @@
   <a href="#版本选择"><b>版本选择</b></a>　·　<a href="docs/AIOcr/AI截图OCR-图文使用指南.pdf">图文指南</a>　·　<a href="quicker/README.md">Quicker 动作</a>　·　<a href="docs/BUILD.md">源码构建</a>　·　<a href="docs/EN.md">English</a>
 </p>
 
-**AI截图OCR** 是 Windows 上的 OCR 识别工具。扫描件里的字选不中，视频里的幻灯片也没法复制。框住想摘录的部分，就能把它转成可以复制、修改的文字。图片已经在剪贴板或电脑里了，也可以直接识别，省得再截一次。
+**AI截图OCR** 是一款 Windows 桌面 OCR 识别工具，提供独立安装版和 Quicker 1.x 动作版。用户配置视觉模型后，可识别屏幕截图、剪贴板图片或本地图片中的文字、表格与数学公式。识别结果可在预览中直接编辑，支持多格式导出、双语翻译和内置追问。
 
-比如，群里发了一张图书馆开放时间表，你只想把周六的时间记到日历里。用独立版时，按 <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> 框住那一行，松开鼠标，图片就会发给你设置的识别服务。识别完成后，程序默认把纯文本复制到剪贴板，核对一下时间，就能把「周六 09:30–17:00」粘进日历。
+## 核心功能与日常场景
 
-如果想把**整张表格**收进笔记，可以对照原图检查行列，改好错字，再复制成 Markdown。**数学公式**也能改，双击就能修正上下标，之后可以复制成 LaTeX，或者粘到 Word 里接着编辑。同一页有好几处要摘录，就用「连续截图」逐块框选，最后一起识别。
+| 核心功能 | 日常使用场景 |
+| --- | --- |
+| 单次截图 | 独立版按 `Ctrl+Alt+O` 框选扫描件、网页或幻灯片中的内容。**松开鼠标即向所选服务提交截图，识别完成后默认将纯文本复制到剪贴板。** |
+| 连续截图 | 在同一画面依次框选多处内容，按 `Enter` 一并提交，适用于分散的段落、表格和公式。 |
+| 图片识别 | 直接读取剪贴板图片或打开本地图片，无需重新截图。 |
+| 识别提示词 | 用临时提示词指定本次识别要求，如保留公式编号。固定的排版规则可写入「长期附加提示词」。 |
+| 预览与校对 | 在预览中直接修改文字、核对表格行列，双击公式可编辑源码并修正上下标。 |
+| 复制与导出 | 支持纯文本、Markdown、LaTeX、Word 内置公式和 MathType 批量复制，适用于笔记整理和文档排版。 |
+| 翻译与追问 | 支持原文、译文和双语对照视图。通过「问AI」可针对选区、全文或附带的原图继续提问。 |
 
-> 这个月从 ChatGPT Pro 领的 [API 额度](https://developers.openai.com/api/docs/guides/chatgpt-api-credits)还没用完？下次碰到得照着图片手敲的表格，不妨试试 AI截图OCR。
+> 符合条件的 ChatGPT Pro 用户可按月领取 [OpenAI API 额度](https://developers.openai.com/api/docs/guides/chatgpt-api-credits)。配置关联组织的项目 API Key 后，可将额度用于识别截图中的文字、表格和公式。
 
-## 从论文截图到 Word 公式
+## 论文截图转为 Word 公式示例
 
-我在读博，做笔记时想少敲几遍公式。直接贴截图倒是快，可要把两篇论文里的符号统一起来，哪怕只改一个下标也很麻烦。
+公式编辑与导出功能源于作者攻读博士学位期间整理文献笔记的需求。下例演示如何核对指数衰减公式，并将其转换为可编辑的 Word 内置公式。
 
-下面这个例子里，指数少一个负号，衰减就变成了增长。识别后，点「编辑源码」核对 `-t/5`，回到预览，点「复制」右边的小箭头，选「复制 Word 格式（内置公式）」。粘到 Word 里，想改哪个下标就改哪个。
+识别后，单击「编辑源码」，核对指数 `-t/5` 中的负号。返回预览，展开「复制」菜单，选择「复制 Word 格式（内置公式）」，再粘贴到 Word 文档。
 
 <p align="center">
-  <img src="docs/images/demo.gif" width="740" alt="预览指数衰减公式，切换到源码核对负号，再选 Word 内置公式格式">
+  <img src="docs/images/demo.gif" width="740" alt="核对指数中的负号，返回预览并选择复制 Word 格式（内置公式）">
 </p>
 
-<sub>动图录自程序界面，识别结果由本地模拟服务提供。演示到生成 Word 格式为止。双击预览里的公式也可以编辑。</sub>
-
-## 版本选择
-
-两种用法选一种就好。都需要 Windows 10 / 11 x64、.NET Framework 4.8 和 Edge WebView2 Runtime。
-
-| 使用习惯 | 选择的文件 | 解压后怎么做 |
-| --- | --- | --- |
-| 从托盘或快捷键打开 | `AIOcr-Setup-x64.zip` | 双击 `AI截图OCR-独立版安装程序.exe` |
-| 从 Quicker 1.x 面板打开 | `AIOcr-Quicker-x64.zip` | 保留整个文件夹，运行 `CopyAction.exe`，确认后粘贴到空白格 |
-
-**1.0.0 还在试用，暂未发布。** GitHub 的 Code → Download ZIP 下载的是源码。想自己打包，可以按[构建说明](docs/BUILD.md)生成上面两个文件。程序未签名，请先[核对来源和校验值](SECURITY.md)。
-
-独立版不需要 Quicker。动作包自带运行组件，快捷键在 Quicker 里设。导入动作会替换剪贴板内容。移动文件夹后要[重新导入](quicker/README.md)。
-
-## 第一次识别
-
-1. 打开「设置 → AI 模型管理」。填入接口地址、实际可用的模型 ID 和自己的密钥，选支持图片输入的模型，勾选「视觉识图」。
-2. 独立版按 <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> 框选，Quicker 版单击动作。**松开鼠标就会把图发给选定的服务，识别完成后默认把纯文本写进剪贴板。** 第一次可以试着框选上方横幅里图书馆的开放时间。
-3. 先核对上下标和表格的行列。如果要放进笔记，用 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> 复制 Markdown。要写进论文，从「复制」菜单选 LaTeX 或 Word 格式。
-
-| 图在什么地方 | 怎么取图 |
-| --- | --- |
-| 剪贴板或本地文件 | 右键托盘图标或 Quicker 动作，直接选图片来源 |
-| 同一页有多处内容 | 选择「连续截图」，依次框选后按 Enter 提交。退格撤回上一个选区，右键取消 |
-| 有特殊排版要求 | 选择「带提示词截图」，写下本次要求，例如「保留原来的公式编号」 |
+<sub>动图录自程序界面，识别结果由本地模拟服务提供。演示截至生成 Word 公式数据，未包含在 Word 中粘贴和编辑的操作。</sub>
 
 <details>
-<summary>看一张公式和表格混排的例子</summary>
+<summary>查看公式与表格混排识别示例</summary>
 
-![识别结果中的复数公式和表格，内容为示例](docs/images/ocr.png)
+<img src="docs/images/ocr.png" alt="识别结果中的复数公式和表格" width="800">
 
 </details>
 
+## 版本选择
+
+两个版本均需 Windows 10/11 x64、.NET Framework 4.8 和 Microsoft Edge WebView2 Runtime。
+
+| 使用方式 | 分发包 | 安装方式 |
+| --- | --- | --- |
+| 独立安装版 | `AIOcr-Setup-x64.zip` | 解压后运行 `AI截图OCR-独立版安装程序.exe`。 |
+| Quicker 1.x 动作版 | `AIOcr-Quicker-x64.zip` | 完整解压至固定目录，运行 `CopyAction.exe`，确认复制后将动作粘贴至面板空白格。 |
+
+独立版无需安装 Quicker。[Quicker 动作版](quicker/README.md)自带运行组件，快捷键在 Quicker 中配置。导入动作会替换剪贴板内容，移动目录后需重新导入。两个版本的数据目录相互独立，卸载后本地数据可能保留。
+
+**1.0.0 为候选版，尚未发布。** GitHub 的「Code → Download ZIP」提供源码，分发包可按[构建说明](docs/BUILD.md)生成。程序尚未签名，运行前请[核对来源和 SHA-256 校验值](SECURITY.md)。
+
+## 快速开始
+
+1. 在「设置 → AI 模型管理」中填写接口地址、模型 ID 和 API Key，选择支持图片输入的模型，勾选「支持图片识别（Vision）」并保存。
+2. 按 `Ctrl+Alt+O` 或单击 Quicker 动作，框选目标区域。识别后对照原图核查文字、表格行列和公式上下标。
+3. 按 `Ctrl+Shift+C` 复制 Markdown，或从「复制」菜单选择 LaTeX、Word 内置公式等格式。
+
+| 图片来源或需求 | 操作方式 |
+| --- | --- |
+| 剪贴板或本地图片 | 右键单击托盘图标或 Quicker 动作，选择「识别剪贴板图片」或「打开本地图片」。 |
+| 同一画面的多个区域 | 选择「连续截图」，逐块框选后按 `Enter` 提交。`Backspace` 撤回上一选区，右键取消。 |
+| 单次或长期识别要求 | 本次识别选择「带提示词截图」。长期规则在「设置 → 识别与提示词」中配置。 |
+
 ## 常见问题
 
-**没有装 Office 能用吗？**  
-可以识别、校对、复制纯文本、Markdown 和 LaTeX。复制 Word 内置公式需要桌面版 Office 的公式转换组件，MathType 批量格式还需要本机装好相应组件。
+**未安装 Office 时的可用功能**  
+识别、校对及纯文本、Markdown、LaTeX 复制均可使用。Word 内置公式转换需要桌面版 Office 的公式转换组件，MathType 批量复制还需要可用的 Word 和 MathType 7。
 
-**识别出来的公式有误怎么办？**  
-双击公式修改，或切到源码编辑。若整段内容都不对，检查模型是否支持图片，换一个模型后点「重识」，不用再截一次图。
+**识别结果修正**  
+单个公式有误时，可双击公式或切换至「编辑源码」。整段识别有误时，先保存修改稿，再检查模型的图片输入权限，必要时更换模型并单击「重识」。重新识别会覆盖当前结果和译文。
 
-**图片会发到哪里？**  
-图片交给你配置的服务处理，可能产生费用。请先确认材料是否适合上传。未公开的数据、审稿材料和个人信息尤其需要留意。使用本机接口时也请确认它是否转发到云端。
+**图片与文本的处理范围**  
+识别服务接收所选图片，翻译服务接收文稿正文，调用可能产生费用。处理敏感材料前，请确认服务地址、保密要求及本机接口是否向云端转发数据。
 
 ## 文档与反馈
 
-[图文指南（PDF，13 页）](docs/AIOcr/AI截图OCR-图文使用指南.pdf) · [离线 HTML](docs/AIOcr/AI截图OCR-图文使用指南.html) · [安装与卸载](docs/AIOcr/INSTALL.md) · [数据保存位置](SECURITY.md) · [更新记录](CHANGELOG.md)
+[图文指南（PDF，13 页）](docs/AIOcr/AI截图OCR-图文使用指南.pdf) · [离线 HTML](docs/AIOcr/AI截图OCR-图文使用指南.html) · [安装与卸载](docs/AIOcr/INSTALL.md) · [隐私与本地存储](SECURITY.md) · [更新记录](CHANGELOG.md)
 
-遇到问题时，请说明 Windows 版本、用的是哪个包、在哪一步遇到问题。[提交问题](https://github.com/TaoQLab/AIOcr/issues/new)时，请把密钥、原始记录和未公开的材料删掉。
+[提交问题](https://github.com/TaoQLab/AIOcr/issues/new)时，请注明 Windows 版本、安装方式及复现步骤，并移除密钥、原始日志、私人对话和未公开材料。
 
 [构建与测试](docs/BUILD.md) · [参与开发](CONTRIBUTING.md) · [MIT 许可证](LICENSE) · [第三方组件](THIRD_PARTY_NOTICES.md)
 
-感谢 [Umi-OCR](https://github.com/hiroi-sora/Umi-OCR) 和 [Pot](https://github.com/pot-app/pot-desktop) 项目。这里的文档导航和操作演示参考了它们的首页。
+文档导航与操作演示参考了 [Umi-OCR](https://github.com/hiroi-sora/Umi-OCR) 和 [Pot](https://github.com/pot-app/pot-desktop) 的项目首页，感谢两个项目的贡献。
 
-[TaoQ](https://github.com/TaoQLab) 维护
+由 [TaoQ](https://github.com/TaoQLab) 维护。
