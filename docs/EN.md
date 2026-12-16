@@ -4,6 +4,8 @@
 
 Capture text, tables and equations on Windows. Check the result against the image, edit the source or double-click a formula, then copy it as plain text, Markdown, LaTeX, a Word equation or a MathType object.
 
+> Still have [API credits](https://developers.openai.com/api/docs/guides/chatgpt-api-credits) left from ChatGPT Pro this month? Try AIOcr to turn an equation in a screenshot into one you can edit in Word.
+
 <img src="images/demo.gif" alt="Checking the exponent and choosing Word equation format" width="740">
 
 The recording uses the app’s own interface with a simulated model response. It shows format selection and generation of Word equation data. Actual editing in Word requires desktop Office. The MathType option also needs a working MathType installation.
