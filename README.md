@@ -66,7 +66,7 @@
 
 独立版无需安装 Quicker。[Quicker 动作版](quicker/README.md)自带运行组件，快捷键在 Quicker 中配置。导入动作会替换剪贴板内容，移动目录后需重新导入。两个版本的数据目录相互独立，卸载后本地数据可能保留。
 
-**1.0.0 为候选版，尚未发布。** GitHub 的「Code → Download ZIP」提供源码，分发包可按[构建说明](docs/BUILD.md)生成。程序尚未签名，运行前请[核对来源和 SHA-256 校验值](SECURITY.md)。
+**[下载 1.0.0 候选版](https://github.com/TaoQLab/AIOcr/releases/tag/v1.0.0-rc.1)** GitHub 的「Code → Download ZIP」提供源码，分发包可按[构建说明](docs/BUILD.md)生成。程序尚未签名，运行前请[核对来源和 SHA-256 校验值](SECURITY.md)。
 
 ## <img src="docs/ui/start.svg" width="37" height="28" alt="" align="absmiddle">快速开始
 

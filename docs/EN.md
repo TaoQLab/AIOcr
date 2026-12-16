@@ -66,7 +66,7 @@ Both editions require 64-bit Windows 10 or 11, .NET Framework 4.8 and the Micros
 
 The standalone app runs without Quicker. The [Quicker action](../quicker/README.md) includes its own runtime and uses shortcuts configured in Quicker. Importing the action replaces the clipboard contents. Reimport it after moving the folder. The editions store data separately and may retain local data after removal.
 
-**Version 1.0.0 is a release candidate. No release has been published.** GitHub’s **Code → Download ZIP** contains source code. See the [build instructions](BUILD.md) to generate the packages. The executables are unsigned. [Verify the source and SHA-256 checksums](../SECURITY.md) before running them.
+**[Download the 1.0.0 release candidate](https://github.com/TaoQLab/AIOcr/releases/tag/v1.0.0-rc.1)** GitHub’s **Code → Download ZIP** contains source code. See the [build instructions](BUILD.md) to generate the packages. The executables are unsigned. [Verify the source and SHA-256 checksums](../SECURITY.md) before running them.
 
 ## <img src="ui/start.svg" width="37" height="28" alt="" align="absmiddle">Quick start
 
