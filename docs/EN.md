@@ -2,9 +2,17 @@
 
 [简体中文](../README.md) · [Build](BUILD.md) · [PDF guide in Chinese](AIOcr/AI截图OCR-图文使用指南.pdf)
 
-Capture text, tables and equations on Windows. Check the result against the image, edit the source or double-click a formula, then copy it as plain text, Markdown, LaTeX, a Word equation or a MathType object.
+**AIOcr** is an OCR tool for Windows. Turn text in a chat image, a scanned page or a slide from a paused video into text you can copy and edit. You can capture part of the screen, use an image on the clipboard or open a local image file.
 
-> Still have [API credits](https://developers.openai.com/api/docs/guides/chatgpt-api-credits) left from ChatGPT Pro this month? Try AIOcr to turn an equation in a screenshot into one you can edit in Word.
+Say someone posts a picture of the library’s opening hours. You only need Saturday. In the standalone app, press **Ctrl + Alt + O** and draw a box around that row. Releasing the mouse sends the image to your configured vision service. By default, the recognized text goes straight to the clipboard. Check the hours, then paste “Saturday 09:30–17:00” into your calendar.
+
+For a whole table, check the rows and columns against the original and copy the result as Markdown. For an equation, double-click to fix a subscript, then copy it as LaTeX or a Word equation. If you need several parts of the same screen, select each region in continuous capture mode and submit them together.
+
+> Still have [API credits](https://developers.openai.com/api/docs/guides/chatgpt-api-credits) left from ChatGPT Pro this month? Try AIOcr on a table you’d usually retype by hand.
+
+## From a screenshot to an editable Word equation
+
+A missing minus sign turns decay into growth. In the example below, check `-t/5` in the source, return to the preview and choose the built-in Word equation format from the Copy menu.
 
 <img src="images/demo.gif" alt="Checking the exponent and choosing Word equation format" width="740">
 
