@@ -41,6 +41,6 @@ python -m venv .venv
 
 ## 提交前检查
 
-在 Git 工作区运行 `python -B scripts/check_tree.py`，并单独检查二进制文件、截图和压缩包。当前脚本会将 `demo.gif` 作为 UTF-8 文本读取，完整检查会在该文件处中断。
+在 Git 工作区运行 `python -B scripts/check_tree.py`，并单独检查二进制文件、截图和压缩包。
 
 仓库的 [Windows 工作流](../.github/workflows/windows.yml) 仅支持手动启动，权限为只读，不上传附件或创建发行版。

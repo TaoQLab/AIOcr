@@ -27,7 +27,7 @@ def main():
                 or p.name.startswith(".env") or set(Path(name).parts) & PRIVATE):
             errors.append((name, "unexpected path"))
             continue
-        if p.suffix.lower() in {".png", ".pdf", ".woff2"}:
+        if p.suffix.lower() in {".png", ".gif", ".pdf", ".woff2"}:
             continue
         text = p.read_text(encoding="utf-8-sig")
         if p.suffix == ".html":
