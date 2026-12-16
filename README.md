@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="#版本选择"><b>版本选择</b></a>　·　<a href="docs/AIOcr/AI截图OCR-图文使用指南.pdf">图文指南</a>　·　<a href="quicker/README.md">Quicker 动作</a>　·　<a href="docs/BUILD.md">源码构建</a>　·　<a href="docs/EN.md">English</a>
+  <a href="#应用案例"><b>应用案例</b></a>　·　<a href="#版本选择"><b>版本选择</b></a>　·　<a href="docs/AIOcr/AI截图OCR-图文使用指南.pdf">图文指南</a>　·　<a href="quicker/README.md">Quicker 动作</a>　·　<a href="docs/BUILD.md">源码构建</a>　·　<a href="docs/EN.md">English</a>
 </p>
 
 **AI截图OCR** 是一款 Windows 桌面 OCR 识别工具，提供独立安装版和 Quicker 1.x 动作版。用户配置视觉模型后，可识别屏幕截图、剪贴板图片或本地图片中的文字、表格与数学公式。识别结果可在预览中直接编辑，支持多格式导出、双语翻译和内置追问。
@@ -36,17 +36,85 @@
 
 > 符合条件的 ChatGPT Pro 用户可按月领取 [OpenAI API 额度](https://developers.openai.com/api/docs/guides/chatgpt-api-credits)。配置关联组织的项目 API Key 后，可将额度用于识别截图中的文字、表格和公式。
 
-## <img src="docs/ui/example.svg" width="37" height="28" alt="" align="absmiddle">论文截图转为 Word 公式示例
+## <img src="docs/ui/example.svg" width="37" height="28" alt="" align="absmiddle">应用案例
 
-作者是一名在读博士生，开发公式编辑与导出功能是为了在整理文献笔记时减少重复录入。下例演示如何将截图中的指数衰减公式转换为可编辑的 Word 内置公式。
+<sub>动图录自程序界面，框选过程为示意。识别结果、译文和回答由本地模拟服务提供。</sub>
 
-识别后，单击「编辑源码」，核对指数 `-t/5` 中的负号。返回预览，展开「复制」菜单，选择「复制 Word 格式（内置公式）」，再粘贴到 Word 文档。
+### 提取通知文字并校对
+
+按 `Ctrl+Alt+O` 框选会议通知。对照原图，将预览中误识别的 `B306` 改为 `B305`，再单击「复制」更新剪贴板。
 
 <p align="center">
-  <img src="docs/images/demo.gif" width="740" alt="核对指数中的负号，返回预览并选择复制 Word 格式（内置公式）">
+  <img src="docs/images/notice.gif" width="740" alt="提取通知文字并校对">
 </p>
 
-<sub>动图录自程序界面，识别结果由本地模拟服务提供。演示截至生成 Word 公式数据，未包含在 Word 中粘贴和编辑的操作。</sub>
+<details>
+<summary><strong>将图片中的表格复制为 Markdown</strong></summary>
+
+识别阅读室开放时间表，核对日期、开放时间和楼层。切换至「编辑源码」查看表格结构，再从「复制」菜单选择「复制 Markdown」。
+
+<p align="center">
+  <img src="docs/images/table.gif" width="740" alt="将图片中的表格复制为 Markdown">
+</p>
+
+</details>
+
+<details>
+<summary><strong>连续框选同一画面的多个区域</strong></summary>
+
+选择「连续截图」，依次框选报名截止时间和报到地点，按 `Enter` 一并提交。核对顺序后复制到笔记中。
+
+<p align="center">
+  <img src="docs/images/regions.gif" width="740" alt="连续框选同一画面的多个区域">
+</p>
+
+</details>
+
+<details>
+<summary><strong>用临时提示词提取指定列</strong></summary>
+
+选择「带临时提示词截图」（Quicker 版为「带提示词截图」），框选报名表，输入「只提取课程名称，每行一项。」即可获得课程清单。
+
+<p align="center">
+  <img src="docs/images/prompt.gif" width="740" alt="用临时提示词提取指定列">
+</p>
+
+</details>
+
+<details>
+<summary><strong>翻译英文通知并对照原文</strong></summary>
+
+识别英文报到说明后，单击「翻译」，再切换至「双语」，对照原文核对到场时间和签到要求。
+
+<p align="center">
+  <img src="docs/images/bilingual.gif" width="740" alt="翻译英文通知并对照原文">
+</p>
+
+</details>
+
+<details>
+<summary><strong>根据识别结果追问</strong></summary>
+
+识别课程安排后，选择「问AI → 引用当前文本」，询问扣除休息时间后的授课时长。示例中课程共 150 分钟，扣除 15 分钟休息时间，实际授课 135 分钟。
+
+<p align="center">
+  <img src="docs/images/ask.gif" width="740" alt="根据识别结果追问">
+</p>
+
+</details>
+
+<details>
+<summary><strong>将论文截图转换为 Word 内置公式</strong></summary>
+
+我是一名在读博士生，整理文献笔记时经常需要将论文中的公式录入 Word。
+
+识别截图后，单击「编辑源码」，核对指数 `-t/5` 中的负号。返回预览，在「复制」菜单中选择「复制 Word 格式（内置公式）」。动图演示到生成公式数据为止。
+
+<p align="center">
+  <img src="docs/images/demo.gif" width="740" alt="将论文截图转换为 Word 内置公式">
+</p>
+
+</details>
 
 <details>
 <summary>查看公式与表格混排识别示例</summary>

@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="#editions"><b>Editions</b></a> · <a href="AIOcr/AI截图OCR-图文使用指南.pdf">PDF guide (Chinese)</a> · <a href="../quicker/README.md">Quicker action</a> · <a href="BUILD.md">Build</a> · <a href="../README.md">简体中文</a>
+  <a href="#examples"><b>Examples</b></a> · <a href="#editions"><b>Editions</b></a> · <a href="AIOcr/AI截图OCR-图文使用指南.pdf">PDF guide (Chinese)</a> · <a href="../quicker/README.md">Quicker action</a> · <a href="BUILD.md">Build</a> · <a href="../README.md">简体中文</a>
 </p>
 
 **AIOcr** is a Windows desktop OCR tool available as a standalone app or a Quicker 1.x action. It uses a vision model you configure to extract text, tables and equations from screenshots, clipboard images and local files. Edit results in the preview, export them in several formats, compare the translation with the original or ask follow-up questions in the app.
@@ -36,17 +36,85 @@
 
 > Eligible ChatGPT Pro subscribers can claim monthly [OpenAI API credits](https://developers.openai.com/api/docs/guides/chatgpt-api-credits). Use a project API key from the linked organization for text, table and equation recognition in screenshots.
 
-## <img src="ui/example.svg" width="37" height="28" alt="" align="absmiddle">Example: Converting a screenshot to an editable Word equation
+## <img src="ui/example.svg" width="37" height="28" alt="" align="absmiddle">Examples
 
-The author is a PhD student who built this feature to make equations easier to edit in research notes. The demo uses an exponential decay equation.
+<sub>The recordings use the Chinese app interface. Capture regions are illustrated. A local mock service provides the OCR results, translations and answers.</sub>
 
-After recognition, select **编辑源码** (Edit source) and check the minus sign in `-t/5`. Return to the preview, open the copy menu and select **复制 Word 格式（内置公式）** (Copy as a native Word equation). Paste the result into a Word document.
+### Extract and correct text from a notice
+
+Press `Ctrl+Alt+O` and select the meeting notice. Check the room number against the image, correct `B306` to `B305` in the preview and select **复制** (Copy) to update the clipboard.
 
 <p align="center">
-  <img src="images/demo.gif" width="740" alt="Checking the negative exponent and selecting the native Word equation format">
+  <img src="images/notice.gif" width="740" alt="Extract and correct text from a notice">
 </p>
 
-<sub>The recording shows the app interface with output from a local mock service. It ends when AIOcr generates Word equation data. Pasting and editing in Word are outside the demo.</sub>
+<details>
+<summary><strong>Copy a table as Markdown</strong></summary>
+
+Check the days, opening hours and floors in the reading room schedule. Select **编辑源码** (Edit source) to inspect the table, then choose **复制 Markdown** (Copy Markdown) from the copy menu.
+
+<p align="center">
+  <img src="images/table.gif" width="740" alt="Copy a table as Markdown">
+</p>
+
+</details>
+
+<details>
+<summary><strong>Capture multiple regions on one screen</strong></summary>
+
+Choose **连续截图** (Capture multiple regions), select the registration deadline and the check-in location, then press `Enter`. Check the order before copying both sections.
+
+<p align="center">
+  <img src="images/regions.gif" width="740" alt="Capture multiple regions on one screen">
+</p>
+
+</details>
+
+<details>
+<summary><strong>Extract one column with a one-time instruction</strong></summary>
+
+Select **带临时提示词截图** (**带提示词截图** in Quicker) and capture the registration table. Ask for course names only, one per line.
+
+<p align="center">
+  <img src="images/prompt.gif" width="740" alt="Extract one column with a one-time instruction">
+</p>
+
+</details>
+
+<details>
+<summary><strong>Compare a translation with the original</strong></summary>
+
+Recognize the English check-in instructions and select **翻译** (Translate). Switch to **双语** (Bilingual) to compare the arrival time and check-in requirements.
+
+<p align="center">
+  <img src="images/bilingual.gif" width="740" alt="Compare a translation with the original">
+</p>
+
+</details>
+
+<details>
+<summary><strong>Ask a question about recognized text</strong></summary>
+
+Select **问AI → 引用当前文本** (Ask AI → Quote current text) and ask how much teaching time remains after the break. The 150-minute session includes a 15-minute break, leaving 135 minutes of instruction.
+
+<p align="center">
+  <img src="images/ask.gif" width="740" alt="Ask a question about recognized text">
+</p>
+
+</details>
+
+<details>
+<summary><strong>Convert a screenshot into an editable Word equation</strong></summary>
+
+As a PhD student, I often transfer equations from papers to my notes in Word.
+
+Select **编辑源码** (Edit source) and check the minus sign in `-t/5`. Return to the preview and choose **复制 Word 格式（内置公式）** (Copy as a native Word equation). The recording ends when the app generates the equation data.
+
+<p align="center">
+  <img src="images/demo.gif" width="740" alt="Convert a screenshot into an editable Word equation">
+</p>
+
+</details>
 
 <details>
 <summary>View a sample result with equations and a table</summary>
