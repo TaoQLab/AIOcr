@@ -14,7 +14,7 @@
 
 **AIOcr** is a Windows desktop OCR tool available as a standalone app or a Quicker 1.x action. It uses a vision model you configure to extract text, tables and equations from screenshots, clipboard images and local files. Edit results in the preview, export them in several formats, compare the translation with the original or ask follow-up questions in the app.
 
-I’m new to building AI tools. If you find AIOcr useful, please consider giving it a **star** on GitHub. Every star encourages me to keep improving it.
+<h3 align="center">I’m new to building AI tools.<br>If you find AIOcr useful, please consider giving it a <strong>star</strong> on GitHub.<br>Every star encourages me to keep improving it.</h3>
 
 ## Features and everyday use
 
@@ -103,7 +103,5 @@ The recognition service receives the selected image. The translation service rec
 When [reporting an issue](https://github.com/TaoQLab/AIOcr/issues/new), include the Windows version, edition and steps to reproduce. Remove API keys, raw logs, private conversations and unpublished material.
 
 [Build and tests](BUILD.md) · [Contributing](../CONTRIBUTING.md) · [MIT license](../LICENSE) · [Third-party components](../THIRD_PARTY_NOTICES.md)
-
-The documentation navigation and demos draw on [Umi-OCR](https://github.com/hiroi-sora/Umi-OCR) and [Pot](https://github.com/pot-app/pot-desktop). Thanks to both projects.
 
 Maintained by [TaoQ](https://github.com/TaoQLab).

@@ -14,7 +14,7 @@
 
 **AI截图OCR** 是一款 Windows 桌面 OCR 识别工具，提供独立安装版和 Quicker 1.x 动作版。用户配置视觉模型后，可识别屏幕截图、剪贴板图片或本地图片中的文字、表格与数学公式。识别结果可在预览中直接编辑，支持多格式导出、双语翻译和内置追问。
 
-我刚开始开发 AI 工具。如果这个项目对你有帮助，欢迎给它一颗 **Star**。你的支持是我持续改进的动力。
+<h3 align="center">我刚开始开发 AI 工具。如果这个项目对你有帮助，欢迎给它一颗 <strong>Star</strong>。<br>你的支持是我持续改进的动力。</h3>
 
 ## 核心功能与日常场景
 
@@ -96,7 +96,5 @@
 [提交问题](https://github.com/TaoQLab/AIOcr/issues/new)时，请注明 Windows 版本、安装方式及复现步骤，并移除密钥、原始日志、私人对话和未公开材料。
 
 [构建与测试](docs/BUILD.md) · [参与开发](CONTRIBUTING.md) · [MIT 许可证](LICENSE) · [第三方组件](THIRD_PARTY_NOTICES.md)
-
-文档导航与操作演示参考了 [Umi-OCR](https://github.com/hiroi-sora/Umi-OCR) 和 [Pot](https://github.com/pot-app/pot-desktop) 的项目首页，感谢两个项目的贡献。
 
 由 [TaoQ](https://github.com/TaoQLab) 维护。
