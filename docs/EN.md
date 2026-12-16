@@ -14,6 +14,8 @@
 
 **AIOcr** is a Windows desktop OCR tool available as a standalone app or a Quicker 1.x action. It uses a vision model you configure to extract text, tables and equations from screenshots, clipboard images and local files. Edit results in the preview, export them in several formats, compare the translation with the original or ask follow-up questions in the app.
 
+I’m new to building AI tools. If you find AIOcr useful, please consider giving it a **star** on GitHub. Every star encourages me to keep improving it.
+
 ## Features and everyday use
 
 - **Single capture**  
