@@ -14,27 +14,29 @@
 
 **AI截图OCR** 是一款 Windows 桌面 OCR 识别工具，提供独立安装版和 Quicker 1.x 动作版。用户配置视觉模型后，可识别屏幕截图、剪贴板图片或本地图片中的文字、表格与数学公式。识别结果可在预览中直接编辑，支持多格式导出、双语翻译和内置追问。
 
-<h3 align="center">我刚开始开发 AI 工具。如果这个项目对你有帮助，欢迎给它一颗 <strong>Star</strong>。<br>你的支持是我持续改进的动力。</h3>
+<p align="center">
+  <img src="docs/ui/star-zh.svg" alt="我刚开始开发 AI 工具。如果这个项目对你有帮助，欢迎给它一颗 Star。你的支持是我持续改进的动力。">
+</p>
 
-## 核心功能与日常场景
+## <img src="docs/ui/features.svg" width="37" height="28" alt="" align="absmiddle">核心功能与日常场景
 
-- **单次截图**　独立版按 `Ctrl+Alt+O` 框选扫描件、网页或幻灯片中的内容。**松开鼠标即向所选服务提交截图，识别完成后默认将纯文本复制到剪贴板。**
+<img src="docs/ui/feature-zh-1.svg" height="27" alt="单次截图" align="absmiddle">　独立版按 `Ctrl+Alt+O` 框选扫描件、网页或幻灯片中的内容。**松开鼠标即向所选服务提交截图，识别完成后默认将纯文本复制到剪贴板。**
 
-- **连续截图**　在同一画面依次框选多处内容，按 `Enter` 一并提交，适用于分散的段落、表格和公式。
+<img src="docs/ui/feature-zh-2.svg" height="27" alt="连续截图" align="absmiddle">　在同一画面依次框选多处内容，按 `Enter` 一并提交，适用于分散的段落、表格和公式。
 
-- **图片识别**　直接读取剪贴板图片或打开本地图片，无需重新截图。
+<img src="docs/ui/feature-zh-3.svg" height="27" alt="图片识别" align="absmiddle">　直接读取剪贴板图片或打开本地图片，无需重新截图。
 
-- **识别提示词**　用临时提示词指定本次识别要求，如保留公式编号。固定的排版规则可写入「长期附加提示词」。
+<img src="docs/ui/feature-zh-4.svg" height="27" alt="识别提示词" align="absmiddle">　用临时提示词指定本次识别要求，如保留公式编号。固定的排版规则可写入「长期附加提示词」。
 
-- **预览与校对**　在预览中直接修改文字、核对表格行列，双击公式可编辑源码并修正上下标。
+<img src="docs/ui/feature-zh-5.svg" height="27" alt="预览与校对" align="absmiddle">　在预览中直接修改文字、核对表格行列，双击公式可编辑源码并修正上下标。
 
-- **复制与导出**　支持纯文本、Markdown、LaTeX、Word 内置公式和 MathType 批量复制，适用于笔记整理和文档排版。
+<img src="docs/ui/feature-zh-6.svg" height="27" alt="复制与导出" align="absmiddle">　支持纯文本、Markdown、LaTeX、Word 内置公式和 MathType 批量复制，适用于笔记整理和文档排版。
 
-- **翻译与追问**　支持原文、译文和双语对照视图。通过「问AI」可针对选区、全文或附带的原图继续提问。
+<img src="docs/ui/feature-zh-7.svg" height="27" alt="翻译与追问" align="absmiddle">　支持原文、译文和双语对照视图。通过「问AI」可针对选区、全文或附带的原图继续提问。
 
 > 符合条件的 ChatGPT Pro 用户可按月领取 [OpenAI API 额度](https://developers.openai.com/api/docs/guides/chatgpt-api-credits)。配置关联组织的项目 API Key 后，可将额度用于识别截图中的文字、表格和公式。
 
-## 论文截图转为 Word 公式示例
+## <img src="docs/ui/example.svg" width="37" height="28" alt="" align="absmiddle">论文截图转为 Word 公式示例
 
 作者是一名在读博士生，开发公式编辑与导出功能是为了在整理文献笔记时减少重复录入。下例演示如何将截图中的指数衰减公式转换为可编辑的 Word 内置公式。
 
@@ -53,7 +55,7 @@
 
 </details>
 
-## 版本选择
+## <img src="docs/ui/editions.svg" width="37" height="28" alt="" align="absmiddle">版本选择
 
 两个版本均需 Windows 10/11 x64、.NET Framework 4.8 和 Microsoft Edge WebView2 Runtime。
 
@@ -66,7 +68,7 @@
 
 **1.0.0 为候选版，尚未发布。** GitHub 的「Code → Download ZIP」提供源码，分发包可按[构建说明](docs/BUILD.md)生成。程序尚未签名，运行前请[核对来源和 SHA-256 校验值](SECURITY.md)。
 
-## 快速开始
+## <img src="docs/ui/start.svg" width="37" height="28" alt="" align="absmiddle">快速开始
 
 1. 在「设置 → AI 模型管理」中填写接口地址、模型 ID 和 API Key，选择支持图片输入的模型，勾选「支持图片识别（Vision）」并保存。
 2. 按 `Ctrl+Alt+O` 或单击 Quicker 动作，框选目标区域。识别后对照原图核查文字、表格行列和公式上下标。
@@ -78,7 +80,7 @@
 | 同一画面的多个区域 | 选择「连续截图」，逐块框选后按 `Enter` 提交。`Backspace` 撤回上一选区，右键取消。 |
 | 单次或长期识别要求 | 本次识别在独立版托盘选择「带临时提示词截图」（Quicker 版选择「带提示词截图」）。长期规则在「设置 → 识别与提示词」中配置。 |
 
-## 常见问题
+## <img src="docs/ui/faq.svg" width="37" height="28" alt="" align="absmiddle">常见问题
 
 **未安装 Office 时的可用功能**  
 识别、校对及纯文本、Markdown、LaTeX 复制均可使用。Word 内置公式转换需要桌面版 Office 的公式转换组件，MathType 批量复制还需要可用的 Word 和 MathType 7。
@@ -89,7 +91,7 @@
 **图片与文本的处理范围**  
 识别服务接收所选图片，翻译服务接收文稿正文，调用可能产生费用。处理敏感材料前，请确认服务地址、保密要求及本机接口是否向云端转发数据。
 
-## 文档与反馈
+## <img src="docs/ui/docs.svg" width="37" height="28" alt="" align="absmiddle">文档与反馈
 
 [图文指南（PDF，13 页）](docs/AIOcr/AI截图OCR-图文使用指南.pdf) · [离线 HTML](docs/AIOcr/AI截图OCR-图文使用指南.html) · [安装与卸载](docs/AIOcr/INSTALL.md) · [隐私与本地存储](SECURITY.md) · [更新记录](CHANGELOG.md)
 

@@ -14,34 +14,29 @@
 
 **AIOcr** is a Windows desktop OCR tool available as a standalone app or a Quicker 1.x action. It uses a vision model you configure to extract text, tables and equations from screenshots, clipboard images and local files. Edit results in the preview, export them in several formats, compare the translation with the original or ask follow-up questions in the app.
 
-<h3 align="center">I’m new to building AI tools.<br>If you find AIOcr useful, please consider giving it a <strong>star</strong> on GitHub.<br>Every star encourages me to keep improving it.</h3>
+<p align="center">
+  <img src="ui/star-en.svg" alt="I’m new to building AI tools. If you find AIOcr useful, please consider giving it a star on GitHub. Every star encourages me to keep improving it.">
+</p>
 
-## Features and everyday use
+## <img src="ui/features.svg" width="37" height="28" alt="" align="absmiddle">Features and everyday use
 
-- **Single capture**  
-In the standalone app, press `Ctrl+Alt+O` to select part of a scan, webpage or slide. **Releasing the mouse sends the image to the selected service. By default, the app copies the recognized text to the clipboard as plain text.**
+<img src="ui/feature-en-1.svg" height="27" alt="Single capture" align="absmiddle">　In the standalone app, press `Ctrl+Alt+O` to select part of a scan, webpage or slide. **Releasing the mouse sends the image to the selected service. By default, the app copies the recognized text to the clipboard as plain text.**
 
-- **Continuous capture**  
-Select several regions on the same screen and press `Enter` to submit them together. This is useful for separate paragraphs, tables and equations.
+<img src="ui/feature-en-2.svg" height="27" alt="Continuous capture" align="absmiddle">　Select several regions on the same screen and press `Enter` to submit them together. This is useful for separate paragraphs, tables and equations.
 
-- **Image sources**  
-Read an image from the clipboard or open a local file without taking another screenshot.
+<img src="ui/feature-en-3.svg" height="27" alt="Image sources" align="absmiddle">　Read an image from the clipboard or open a local file without taking another screenshot.
 
-- **Recognition instructions**  
-Use a one-time prompt to retain equation numbers, for example. Save recurring formatting rules as persistent instructions.
+<img src="ui/feature-en-4.svg" height="27" alt="Recognition instructions" align="absmiddle">　Use a one-time prompt to retain equation numbers, for example. Save recurring formatting rules as persistent instructions.
 
-- **Review and editing**  
-Edit text and check table rows and columns in the preview. Double-click an equation to edit its source and correct subscripts or exponents.
+<img src="ui/feature-en-5.svg" height="27" alt="Review and editing" align="absmiddle">　Edit text and check table rows and columns in the preview. Double-click an equation to edit its source and correct subscripts or exponents.
 
-- **Copy and export**  
-Copy plain text, Markdown, LaTeX or native Word equations, or copy equations in batches for MathType.
+<img src="ui/feature-en-6.svg" height="27" alt="Copy and export" align="absmiddle">　Copy plain text, Markdown, LaTeX or native Word equations, or copy equations in batches for MathType.
 
-- **Translation and follow-up questions**  
-Switch between the original, translation and bilingual views. Use **问AI** (Ask AI) to ask about a selection or the full text, optionally including the original image.
+<img src="ui/feature-en-7.svg" height="27" alt="Translation and follow-up questions" align="absmiddle">　Switch between the original, translation and bilingual views. Use **问AI** (Ask AI) to ask about a selection or the full text, optionally including the original image.
 
 > Eligible ChatGPT Pro subscribers can claim monthly [OpenAI API credits](https://developers.openai.com/api/docs/guides/chatgpt-api-credits). Use a project API key from the linked organization for text, table and equation recognition in screenshots.
 
-## Example: Converting a screenshot to an editable Word equation
+## <img src="ui/example.svg" width="37" height="28" alt="" align="absmiddle">Example: Converting a screenshot to an editable Word equation
 
 The author is a PhD student who built this feature to make equations easier to edit in research notes. The demo uses an exponential decay equation.
 
@@ -60,7 +55,7 @@ After recognition, select **编辑源码** (Edit source) and check the minus sig
 
 </details>
 
-## Editions
+## <img src="ui/editions.svg" width="37" height="28" alt="" align="absmiddle">Editions
 
 Both editions require 64-bit Windows 10 or 11, .NET Framework 4.8 and the Microsoft Edge WebView2 Runtime.
 
@@ -73,7 +68,7 @@ The standalone app runs without Quicker. The [Quicker action](../quicker/README.
 
 **Version 1.0.0 is a release candidate. No release has been published.** GitHub’s **Code → Download ZIP** contains source code. See the [build instructions](BUILD.md) to generate the packages. The executables are unsigned. [Verify the source and SHA-256 checksums](../SECURITY.md) before running them.
 
-## Quick start
+## <img src="ui/start.svg" width="37" height="28" alt="" align="absmiddle">Quick start
 
 1. Under **设置 → AI 模型管理** (Settings → AI models), enter the endpoint, model ID and API key. Select a vision model, enable **支持图片识别（Vision）** and save the settings.
 2. Press `Ctrl+Alt+O` or click the Quicker action and select a region. Check the text, table layout, subscripts and exponents against the original image.
@@ -85,7 +80,7 @@ The standalone app runs without Quicker. The [Quicker action](../quicker/README.
 | Several regions on one screen | Choose continuous capture, select the regions and press `Enter` to submit. Press `Backspace` to undo the last selection or right-click to cancel. |
 | One-time or persistent instructions | Choose capture with a prompt for one task. For recurring rules, open **设置 → 识别与提示词** (Settings → Recognition and prompts). |
 
-## FAQ
+## <img src="ui/faq.svg" width="37" height="28" alt="" align="absmiddle">FAQ
 
 **Using AIOcr without Office**  
 Recognition, editing and copying as plain text, Markdown or LaTeX work without Office. Native Word equations require the equation conversion component in desktop Office. MathType batch conversion also requires Word and MathType 7.
@@ -96,7 +91,7 @@ Double-click an equation or edit its source. For errors throughout the document,
 **Image and text processing**  
 The recognition service receives the selected image. The translation service receives the document text. Charges may apply. Before processing sensitive material, check confidentiality requirements and the service endpoint, including whether a local endpoint forwards data to the cloud.
 
-## Documentation and feedback
+## <img src="ui/docs.svg" width="37" height="28" alt="" align="absmiddle">Documentation and feedback
 
 [PDF guide (13 pages, Chinese)](AIOcr/AI截图OCR-图文使用指南.pdf) · [Offline HTML](AIOcr/AI截图OCR-图文使用指南.html) · [Installation and removal](AIOcr/INSTALL.md) · [Privacy and local storage](../SECURITY.md) · [Changelog](../CHANGELOG.md)
 

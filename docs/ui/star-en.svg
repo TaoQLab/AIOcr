@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 546 124" width="546" height="124" role="img">
+  <title>I’m new to building AI tools. If you find AIOcr useful, please consider giving it a star on GitHub. Every star encourages me to keep improving it.</title>
+  <style>text{fill:#d12d3f}@media(prefers-color-scheme:dark){text{fill:#ff6974}}</style>
+  <g font-family="Segoe UI, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-weight="700" font-size="20" text-anchor="middle">
+    <text x="273" y="24">I’m new to building AI tools.</text>
+    <text x="273" y="54">If you find AIOcr useful, please consider giving it</text>
+    <text x="273" y="84">a star on GitHub. Every star encourages me</text>
+    <text x="273" y="114">to keep improving it.</text>
+  </g>
+</svg>

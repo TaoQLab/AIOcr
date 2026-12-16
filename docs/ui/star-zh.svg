@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 94" width="490" height="94" role="img">
+  <title>我刚开始开发 AI 工具。如果这个项目对你有帮助，欢迎给它一颗 Star。你的支持是我持续改进的动力。</title>
+  <style>text{fill:#d12d3f}@media(prefers-color-scheme:dark){text{fill:#ff6974}}</style>
+  <g font-family="Segoe UI, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-weight="700" font-size="20" text-anchor="middle">
+    <text x="245" y="24">我刚开始开发 AI 工具。</text>
+    <text x="245" y="54">如果这个项目对你有帮助，欢迎给它一颗 Star。</text>
+    <text x="245" y="84">你的支持是我持续改进的动力。</text>
+  </g>
+</svg>
