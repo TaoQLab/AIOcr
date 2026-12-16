@@ -16,15 +16,26 @@
 
 ## Features and everyday use
 
-| Feature | Everyday use |
-| --- | --- |
-| Single capture | In the standalone app, press `Ctrl+Alt+O` to select part of a scan, webpage or slide. **Releasing the mouse sends the image to the selected service. By default, the app copies the recognized text to the clipboard as plain text.** |
-| Continuous capture | Select several regions on the same screen and press `Enter` to submit them together. This is useful for separate paragraphs, tables and equations. |
-| Image sources | Read an image from the clipboard or open a local file without taking another screenshot. |
-| Recognition instructions | Use a one-time prompt to retain equation numbers, for example. Save recurring formatting rules as persistent instructions. |
-| Review and editing | Edit text and check table rows and columns in the preview. Double-click an equation to edit its source and correct subscripts or exponents. |
-| Copy and export | Copy plain text, Markdown, LaTeX or native Word equations, or copy equations in batches for MathType. |
-| Translation and follow-up questions | Switch between the original, translation and bilingual views. Use **问AI** (Ask AI) to ask about a selection or the full text, optionally including the original image. |
+- **Single capture**  
+In the standalone app, press `Ctrl+Alt+O` to select part of a scan, webpage or slide. **Releasing the mouse sends the image to the selected service. By default, the app copies the recognized text to the clipboard as plain text.**
+
+- **Continuous capture**  
+Select several regions on the same screen and press `Enter` to submit them together. This is useful for separate paragraphs, tables and equations.
+
+- **Image sources**  
+Read an image from the clipboard or open a local file without taking another screenshot.
+
+- **Recognition instructions**  
+Use a one-time prompt to retain equation numbers, for example. Save recurring formatting rules as persistent instructions.
+
+- **Review and editing**  
+Edit text and check table rows and columns in the preview. Double-click an equation to edit its source and correct subscripts or exponents.
+
+- **Copy and export**  
+Copy plain text, Markdown, LaTeX or native Word equations, or copy equations in batches for MathType.
+
+- **Translation and follow-up questions**  
+Switch between the original, translation and bilingual views. Use **问AI** (Ask AI) to ask about a selection or the full text, optionally including the original image.
 
 > Eligible ChatGPT Pro subscribers can claim monthly [OpenAI API credits](https://developers.openai.com/api/docs/guides/chatgpt-api-credits). Use a project API key from the linked organization for text, table and equation recognition in screenshots.
 
