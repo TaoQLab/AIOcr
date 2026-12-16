@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI截图OCR</title>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="ocr.css">
+  <script defer src="vendor/markdown-it.min.js"></script>
+  <script defer src="vendor/katex/katex.min.js"></script>
+  <script defer src="vendor/texmath.js"></script>
+  <script defer src="ocr_render.js"></script>
+  <script defer src="ocr_settings.js"></script>
+  <script defer src="ocr.js"></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16 12-12a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-5 1 1-5Zm10-10 4 4"/></symbol>
+    <symbol id="i-delete" viewBox="0 0 24 24"><path d="M4 6h16M9 5V3h6v2M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1.1 7"/></symbol>
+    <symbol id="i-translate" viewBox="0 0 24 24"><path d="M2 6h12M8 3v3m3 0C10 11 7 15 3 17m2-8c1 3 3 5 6 7m1 5 5-12 5 12m-8-4h6"/></symbol>
+    <symbol id="i-format" viewBox="0 0 24 24"><path d="M4 5h16M4 10h11M4 15h16M4 20h10"/></symbol>
+    <symbol id="i-ask" viewBox="0 0 24 24"><path d="M9 4H6a3 3 0 0 0-3 3v13l5-3h10a3 3 0 0 0 3-3v-2M16 2l1.5 4L22 7.5 17.5 9 16 13l-1.5-4L10 7.5 14.5 6 16 2Z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="i-ocr" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M15 7H9l4.5 5L9 17h6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="m14 4 6 6-3 1-2 4v3l-2 1-8-8 1-2h3l4-2 1-3ZM5 19l5-5"/></symbol>
+    <symbol id="i-min" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+    <symbol id="i-max" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24"><rect x="5" y="9" width="10" height="10" rx="1"/><path d="M9 9V5h10v10h-4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M10 3h4l.6 2.4 2 .9 2.3-1 2 3.5-1.8 1.6v2.3l1.8 1.6-2 3.5-2.3-1-2 .9L14 21h-4l-.6-2.4-2-.9-2.3 1-2-3.5 1.8-1.6v-2.3L3.1 8.8l2-3.5 2.3 1 2-.9L10 3Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 12a8 8 0 0 1 14-5l2 5M4 17v-5h5m11 0a8 8 0 0 1-14 5l-2-5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  </svg>
+  <header class="titlebar">
+    <div class="caption" id="caption"><svg class="icon"><use href="#i-ocr"/></svg><h1>AI截图OCR</h1><span id="mode-badge" class="badge">文字+公式</span></div>
+    <div class="window-controls" aria-label="窗口控制">
+      <button type="button" id="pin" class="icon-button" aria-label="置顶" aria-pressed="false" title="置顶"><svg class="icon"><use href="#i-pin"/></svg></button>
+      <button type="button" id="minimize" class="icon-button" aria-label="最小化" title="最小化"><svg class="icon"><use href="#i-min"/></svg></button>
+      <button type="button" id="maximize" class="icon-button" aria-label="最大化" title="最大化"><svg class="icon"><use href="#i-max"/></svg></button>
+      <button type="button" id="close-window" class="icon-button close-window" aria-label="关闭窗口" title="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+  </header>
+  <nav class="toolbar" aria-label="识别工具栏">
+    <label class="sr-only" for="ocr-model">AI 模型</label>
+    <div class="model-picker">
+      <select id="ocr-model" disabled aria-label="AI 模型"></select>
+      <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+    </div>
+    <div class="split">
+      <button type="button" id="recognize" title="按当前模式重新识别" disabled><svg class="icon"><use href="#i-repeat"/></svg>重识</button>
+      <details id="recognize-menu"><summary aria-label="重识选项" title="重识选项"><svg class="icon"><use href="#i-down"/></svg></summary>
+        <div class="menu">
+          <button type="button" data-recognize="text_formula">文字+公式</button><button type="button" data-recognize="latex">纯 LaTeX 公式</button>
+          <button type="button" data-recognize="markdown">结构化 Markdown</button><div class="menu-rule"></div>
+          <button type="button" data-recognize="prompt">带临时提示词重识…</button>
+        </div>
+      </details>
+    </div>
+    <div class="split">
+      <button type="button" id="translate" title="按翻译偏好翻译正文" disabled><svg class="icon"><use href="#i-translate"/></svg>翻译</button>
+      <details id="translate-menu"><summary aria-label="翻译选项" title="翻译选项"><svg class="icon"><use href="#i-down"/></svg></summary>
+        <div class="menu">
+          <button type="button" data-translate="auto">智能中英互译</button><button type="button" data-translate="zh">译为简体中文</button>
+          <button type="button" data-translate="en">译为地道学术英文</button><div class="menu-rule"></div>
+          <button type="button" data-translate="bilingual">原文+译文双语对照</button>
+        </div>
+      </details>
+    </div>
+    <details id="format-menu" class="group"><summary><svg class="icon action-icon"><use href="#i-format"/></svg>排版<svg class="icon"><use href="#i-down"/></svg></summary>
+      <div class="menu">
+        <button type="button" data-format="paragraphs">智能段落</button><button type="button" data-format="merge">合并多行</button>
+        <button type="button" data-format="split">拆分多行</button><button type="button" data-format="spaces">去除多余空格</button>
+        <div class="menu-rule"></div>
+        <button type="button" data-format="punct-auto">智能标点</button><button type="button" data-format="punct-zh">转中文标点</button>
+        <button type="button" data-format="punct-en">转英文标点</button><button type="button" data-format="delimiters">公式分隔符切换</button>
+        <div class="menu-rule"></div>
+        <button type="button" id="find-open">查找替换 <kbd>Ctrl+F</kbd></button>
+        <button type="button" data-save="md">保存 .md <kbd>Ctrl+S</kbd></button><button type="button" data-save="txt">保存 .txt <kbd>Ctrl+Shift+S</kbd></button>
+      </div>
+    </details>
+    <div class="split copy-primary">
+      <button type="button" id="copy" title="复制纯文本 · Ctrl+C" disabled><svg class="icon"><use href="#i-copy"/></svg>复制</button>
+      <details id="copy-menu"><summary aria-label="复制格式" title="复制格式"><svg class="icon"><use href="#i-down"/></svg></summary>
+        <div class="menu">
+          <button type="button" data-copy="plain">复制纯文本（默认）</button><button type="button" data-copy="markdown" title="Ctrl+Shift+C">复制 Markdown</button>
+          <button type="button" data-copy="latex">复制 LaTeX</button><button type="button" data-copy="word">复制 Word 格式（内置公式）</button>
+          <button type="button" data-copy="mathtype">复制 MathType 格式（Word 批量）</button>
+        </div>
+      </details>
+    </div>
+    <details id="ask-menu" class="group"><summary><svg class="icon action-icon"><use href="#i-ask"/></svg>问AI<svg class="icon"><use href="#i-down"/></svg></summary>
+      <div class="menu">
+        <button type="button" data-ask="text">引用当前文本</button><button type="button" data-ask="images">引用文本并附原图</button>
+      </div>
+    </details>
+    <button type="button" id="settings-button" class="settings-button"><svg class="icon"><use href="#i-settings"/></svg>设置</button>
+  </nav>
+  <section id="find-box" class="finder" aria-label="查找替换" hidden>
+    <input id="find-text" aria-label="查找文字" placeholder="查找" type="search"><input id="replace-text" aria-label="替换为" placeholder="替换为">
+    <button type="button" id="find-previous" class="icon-button" title="上一处 · Shift+Enter" aria-label="上一处"><svg class="icon"><use href="#i-up"/></svg></button>
+    <button type="button" id="find-next" class="icon-button" title="下一处 · Enter" aria-label="下一处"><svg class="icon"><use href="#i-down"/></svg></button><button type="button" id="replace-current">替换</button><button type="button" id="replace-all">全部替换</button>
+    <output id="find-count" aria-live="polite"></output>
+    <button type="button" class="icon-button" id="find-close" aria-label="关闭查找替换"><svg class="icon"><use href="#i-close"/></svg></button>
+  </section>
+  <div id="job" class="job" hidden><span class="spinner" aria-hidden="true"></span><span id="job-label" role="status"></span><button id="cancel-job" type="button">取消</button></div>
+  <main class="workspace" aria-label="识别结果">
+    <div class="paper" id="paper">
+      <div id="empty" class="empty">
+        <svg class="icon"><use href="#i-ocr"/></svg>
+        <p id="empty-label">从 Quicker 取图开始识别</p>
+        <button id="retry-setup" type="button" hidden>重新连接</button>
+      </div>
+      <article class="preview" id="preview" aria-label="预览" contenteditable="true" spellcheck="false" tabindex="0" hidden></article>
+      <textarea id="source-editor" aria-label="编辑源码" spellcheck="false" hidden></textarea>
+    </div>
+  </main>
+  <footer class="statusbar">
+    <div class="segment" aria-label="显示模式"><button id="preview-mode" type="button" aria-pressed="true" title="可直接修改正文，双击公式编辑"><svg class="icon"><use href="#i-eye"/></svg>预览</button><button id="source-mode" type="button" aria-pressed="false"><svg class="icon"><use href="#i-code"/></svg>编辑源码</button></div>
+    <div id="formula-tools" role="group" aria-label="单公式复制" hidden>
+      <span title="双击公式可编辑源码">已选公式</span>
+      <button type="button" data-formula-copy="latex" title="复制 LaTeX" aria-label="复制 LaTeX"><svg class="icon"><use href="#i-copy"/></svg>LaTeX</button>
+      <button type="button" data-formula-copy="word" title="复制 Word 公式" aria-label="复制 Word 公式"><svg class="icon"><use href="#i-copy"/></svg>Word</button>
+      <button type="button" data-formula-copy="mathtype" title="复制 MathType" aria-label="复制 MathType"><svg class="icon"><use href="#i-copy"/></svg>MathType</button>
+    </div>
+    <div id="translation-views" class="segment" aria-label="原文与译文" hidden>
+      <button type="button" data-view="source" aria-pressed="true">原文</button><button type="button" data-view="translated" aria-pressed="false">译文</button><button type="button" data-view="bilingual" aria-pressed="false">双语</button>
+    </div>
+    <div class="feedback"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span id="status" role="status"></span></div>
+    <button type="button" id="resize-grip" aria-label="拖动调整窗口大小" title="拖动调整窗口大小" tabindex="-1">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 20 14-14m-7 14 7-7m-2 7 2-2"/></svg>
+    </button>
+  </footer>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <header class="dialog-header"><h2 id="settings-title"><svg class="icon"><use href="#i-settings"/></svg>设置</h2><button type="button" id="close-settings" class="icon-button" aria-label="关闭设置"><svg class="icon"><use href="#i-close"/></svg></button></header>
+    <nav class="tabs" role="tablist" aria-label="设置类别">
+      <button type="button" id="tab-models" role="tab" aria-selected="true" aria-controls="panel-models" data-tab="models">AI 模型管理</button>
+      <button type="button" id="tab-recognition" role="tab" aria-selected="false" aria-controls="panel-recognition" data-tab="recognition">识别与提示词</button>
+      <button type="button" id="tab-translation" role="tab" aria-selected="false" aria-controls="panel-translation" data-tab="translation">翻译设置</button>
+    </nav>
+    <div class="panels">
+      <section id="panel-models" role="tabpanel" aria-labelledby="tab-models">
+        <div id="model-list-view">
+          <div class="section-heading"><h3>已配置模型</h3><button type="button" class="accent" id="add-model">＋ 新增模型</button></div>
+          <div id="model-list"></div>
+        </div>
+        <form id="model-form" hidden>
+          <div class="section-heading"><h3 id="model-editor-title">修改模型</h3></div>
+          <div class="form-grid">
+            <label>显示名称<input name="name" maxlength="90" required></label><label>模型 ID<input name="model" maxlength="160" spellcheck="false" required></label>
+            <label>接口协议<select name="protocol"><option value="openai_responses">OpenAI Responses</option><option value="openai_chat">OpenAI Chat</option><option value="gemini">Gemini</option><option value="deepseek">DeepSeek</option></select></label>
+            <label>最低思考强度<select name="minimum"><option value="none">关</option><option value="low">低</option></select></label>
+            <label class="span-2">接口地址 Base URL<input name="base_url" inputmode="url" maxlength="500" spellcheck="false" required></label>
+            <div class="span-2 key-field"><label>API Key<input name="key" type="password" maxlength="3000" autocomplete="off" spellcheck="false"></label><button type="button" id="show-key" aria-pressed="false">显示</button></div>
+            <label class="check"><input name="vision" type="checkbox">支持图片识别（Vision）</label>
+            <label class="check" id="chat-effort-row" hidden><input name="chat_effort" type="checkbox">启用 OpenAI Chat 思考强度参数</label>
+          </div>
+          <div class="form-actions"><button type="button" id="test-connection">测试连接</button><span id="connection-status" role="status"></span><button id="cancel-model" type="button">取消</button><button type="submit" class="primary">保存模型</button></div>
+        </form>
+      </section>
+      <form id="panel-recognition" role="tabpanel" aria-labelledby="tab-recognition" hidden>
+        <div class="form-grid">
+          <label>默认识别模式<select name="mode"><option value="text_formula">文字+公式</option><option value="latex">纯 LaTeX 公式</option><option value="markdown">结构化 Markdown</option></select></label>
+          <label>当前模型思考强度<select name="strength"></select></label>
+          <label class="check span-2"><input name="show_window" type="checkbox">识别完成后弹出结果窗口</label>
+        </div>
+        <fieldset class="color-field"><legend>窗口背景颜色</legend><div id="ocr-colors" class="colors"></div></fieldset>
+        <div class="form-grid template-fields">
+          <label class="span-2">长期附加提示词<textarea name="additional" rows="2" maxlength="6000"></textarea></label>
+          <label class="span-2">识别模式模板<select name="template_mode"><option value="text_formula">文字+公式</option><option value="latex">纯 LaTeX 公式</option><option value="markdown">结构化 Markdown</option></select><textarea name="template" aria-label="识别提示词模板" rows="3" maxlength="6000"></textarea></label>
+        </div>
+        <div class="form-actions"><button id="reset-ocr-prompts" type="button">恢复默认提示词</button><span></span><button class="primary" type="submit">保存</button></div>
+      </form>
+      <form id="panel-translation" role="tabpanel" aria-labelledby="tab-translation" hidden>
+        <div class="form-grid">
+          <label>默认翻译方向<select name="direction"><option value="auto">智能中英互译</option><option value="zh">译为简体中文</option><option value="en">译为地道学术英文</option></select></label>
+          <label>翻译后默认显示<select name="view"><option value="translated">仅显示译文</option><option value="bilingual">原文+译文双语对照</option></select></label>
+          <label class="span-2">翻译使用模型<select name="model"></select></label>
+        </div>
+        <div class="form-grid template-fields">
+          <label class="span-2">长期翻译附加要求<textarea name="additional" rows="2" maxlength="6000" placeholder="例如统一使用学科术语，保持学术文体"></textarea></label>
+          <label class="span-2">翻译方向提示词<select name="template_mode"><option value="auto">智能中英互译</option><option value="zh">译为简体中文</option><option value="en">译为地道学术英文</option></select><textarea name="template" aria-label="翻译提示词模板" rows="3" maxlength="6000"></textarea></label>
+        </div>
+        <div class="form-actions"><button id="reset-translation-prompts" type="button">恢复默认翻译提示词</button><span></span><button class="primary" type="submit">保存</button></div>
+      </form>
+    </div>
+    <div id="settings-status" role="status" hidden></div>
+  </dialog>
+  <dialog id="temporary" class="small-dialog" aria-labelledby="temporary-title">
+    <header class="dialog-header"><h2 id="temporary-title">本次 OCR 提示词</h2><button type="button" id="close-prompt" class="icon-button" aria-label="关闭本次提示词"><svg class="icon"><use href="#i-close"/></svg></button></header>
+    <form id="temporary-form" class="dialog-body"><label for="temporary-text" class="sr-only">本次要求</label><textarea id="temporary-text" rows="4" maxlength="6000" placeholder="例如只提取表格第二列"></textarea>
+      <div class="form-actions"><button type="button" id="clear-prompt">清空</button><span></span><button type="button" id="cancel-prompt">取消</button><button class="primary" type="submit">开始识别</button></div>
+    </form>
+  </dialog>
+  <dialog id="delete-model-dialog" class="small-dialog" aria-labelledby="delete-title">
+    <header class="dialog-header"><h2 id="delete-title">删除模型</h2></header>
+    <form method="dialog" class="dialog-body"><p id="delete-message"></p><div class="form-actions"><span></span><button value="cancel" autofocus>取消</button><button value="delete" class="danger">确认删除</button></div></form>
+  </dialog>
+</body>
+</html>

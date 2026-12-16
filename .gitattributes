@@ -1,0 +1,8 @@
+# Preserve the exact bytes of the offline manuals and bundled upstream files.
+* -text
+*.png binary
+*.pdf binary
+*.woff2 binary
+*.html linguist-documentation=false
+docs/** linguist-documentation
+webview/assets/vendor/** linguist-vendored
